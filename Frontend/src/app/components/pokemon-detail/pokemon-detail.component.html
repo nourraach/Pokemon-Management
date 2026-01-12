@@ -1,0 +1,77 @@
+<div class="container">
+  <button class="btn-back" (click)="goBack()">← Retour</button>
+  
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement...</p>
+  </div>
+  
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  
+  <div class="detail-card" *ngIf="pokemon && !loading">
+    <div class="detail-header">
+      <div class="pokemon-image">
+        <img [src]="getImageUrl()" [alt]="pokemon.name" />
+      </div>
+      
+      <div class="pokemon-info">
+        <h1>{{ pokemon.name }}</h1>
+        <span class="type-badge" [class]="pokemon.type.toLowerCase()">{{ pokemon.type }}</span>
+        <p class="abilities" *ngIf="pokemon.abilities">
+          <strong>Capacités:</strong> {{ pokemon.abilities }}
+        </p>
+      </div>
+    </div>
+    
+    <div class="stats-section">
+      <h2>Statistiques</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">HP</span>
+          <div class="stat-bar">
+            <div class="stat-fill hp" [style.width.%]="(pokemon.hp / 255) * 100"></div>
+          </div>
+          <span class="stat-value">{{ pokemon.hp }}</span>
+        </div>
+        
+        <div class="stat-item">
+          <span class="stat-label">Attaque</span>
+          <div class="stat-bar">
+            <div class="stat-fill attack" [style.width.%]="(pokemon.attack / 255) * 100"></div>
+          </div>
+          <span class="stat-value">{{ pokemon.attack }}</span>
+        </div>
+        
+        <div class="stat-item">
+          <span class="stat-label">Défense</span>
+          <div class="stat-bar">
+            <div class="stat-fill defense" [style.width.%]="(pokemon.defense / 255) * 100"></div>
+          </div>
+          <span class="stat-value">{{ pokemon.defense }}</span>
+        </div>
+        
+        <div class="stat-item">
+          <span class="stat-label">Vitesse</span>
+          <div class="stat-bar">
+            <div class="stat-fill speed" [style.width.%]="(pokemon.speed / 255) * 100"></div>
+          </div>
+          <span class="stat-value">{{ pokemon.speed }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="meta-info">
+      <p *ngIf="pokemon.createdAt">
+        <strong>Ajouté le:</strong> {{ pokemon.createdAt | date:'dd/MM/yyyy à HH:mm' }}
+      </p>
+      <p *ngIf="pokemon.updatedAt">
+        <strong>Modifié le:</strong> {{ pokemon.updatedAt | date:'dd/MM/yyyy à HH:mm' }}
+      </p>
+    </div>
+    
+    <div class="actions" *ngIf="isLoggedIn">
+      <a [routerLink]="['/edit', pokemon.id]" class="btn-edit">Modifier</a>
+      <button (click)="deletePokemon()" class="btn-delete">Supprimer</button>
+    </div>
+  </div>
+</div>

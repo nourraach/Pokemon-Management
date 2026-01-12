@@ -1,0 +1,134 @@
+<div class="container">
+  <h1>{{ isEditMode ? 'Modifier' : 'Ajouter' }} un Pokémon</h1>
+  
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  
+  <form (ngSubmit)="onSubmit()" #pokemonForm="ngForm" class="pokemon-form">
+    <div class="form-group">
+      <label for="name">Nom *</label>
+      <input 
+        type="text" 
+        id="name" 
+        name="name"
+        [(ngModel)]="pokemon.name"
+        required
+        placeholder="Ex: Pikachu"
+      />
+    </div>
+    
+    <div class="form-group">
+      <label for="type">Type *</label>
+      <select 
+        id="type" 
+        name="type"
+        [(ngModel)]="pokemon.type"
+        required
+      >
+        <option value="">Sélectionner un type</option>
+        <option *ngFor="let type of pokemonTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label for="imageUrl">URL de l'image</label>
+      <input 
+        type="url" 
+        id="imageUrl" 
+        name="imageUrl"
+        [(ngModel)]="pokemon.imageUrl"
+        placeholder="https://exemple.com/image.png"
+      />
+    </div>
+    
+    <div class="form-group">
+      <label for="imageFile">Ou uploader une image</label>
+      <input 
+        type="file" 
+        id="imageFile"
+        (change)="onFileSelected($event)"
+        accept="image/*"
+      />
+      
+      <div *ngIf="imagePreview" class="image-preview">
+        <img [src]="imagePreview" alt="Aperçu" />
+        <button type="button" class="btn-remove" (click)="removeImage()">×</button>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="abilities">Capacités</label>
+      <input 
+        type="text" 
+        id="abilities" 
+        name="abilities"
+        [(ngModel)]="pokemon.abilities"
+        placeholder="Ex: Statik, Paratonnerre"
+      />
+    </div>
+    
+    <div class="stats-row">
+      <div class="form-group">
+        <label for="hp">HP</label>
+        <input 
+          type="number" 
+          id="hp" 
+          name="hp"
+          [(ngModel)]="pokemon.hp"
+          min="1" 
+          max="255"
+          placeholder="0-255"
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="attack">Attaque</label>
+        <input 
+          type="number" 
+          id="attack" 
+          name="attack"
+          [(ngModel)]="pokemon.attack"
+          min="1" 
+          max="255"
+          placeholder="0-255"
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="defense">Défense</label>
+        <input 
+          type="number" 
+          id="defense" 
+          name="defense"
+          [(ngModel)]="pokemon.defense"
+          min="1" 
+          max="255"
+          placeholder="0-255"
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="speed">Vitesse</label>
+        <input 
+          type="number" 
+          id="speed" 
+          name="speed"
+          [(ngModel)]="pokemon.speed"
+          min="1" 
+          max="255"
+          placeholder="0-255"
+        />
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="cancel()">Annuler</button>
+      <button 
+        type="submit" 
+        class="btn-submit"
+        [disabled]="!pokemonForm.valid || loading"
+      >
+        {{ loading ? 'Chargement...' : (isEditMode ? 'Modifier' : 'Ajouter') }}
+      </button>
+    </div>
+  </form>
+</div>

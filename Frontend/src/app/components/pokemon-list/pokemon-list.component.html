@@ -1,0 +1,65 @@
+<div class="container">
+  <h1>Collection Pokémon</h1>
+  
+  <!-- Filtres et recherche -->
+  <div class="filters">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="searchPokemons()"
+        placeholder="Rechercher un pokémon..."
+      />
+    </div>
+    
+    <div class="filter-box">
+      <select [(ngModel)]="selectedType" (change)="filterByType()">
+        <option value="">Tous les types</option>
+        <option *ngFor="let type of pokemonTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+    
+    <div class="sort-box">
+      <select [(ngModel)]="sortOrder" (change)="sortByDate()">
+        <option value="desc">Plus récent</option>
+        <option value="asc">Plus ancien</option>
+      </select>
+    </div>
+    
+    <button class="btn-reset" (click)="resetFilters()">Réinitialiser</button>
+  </div>
+  
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement...</p>
+  </div>
+  
+  <!-- Error -->
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  
+  <!-- Liste des pokémons -->
+  <div class="pokemon-grid" *ngIf="!loading">
+    <div class="pokemon-card" *ngFor="let pokemon of filteredPokemons">
+      <a [routerLink]="['/pokemon', pokemon.id]">
+        <div class="card-image">
+          <img [src]="getImageUrl(pokemon)" [alt]="pokemon.name" />
+        </div>
+        <div class="card-content">
+          <h3>{{ pokemon.name }}</h3>
+          <span class="type-badge" [class]="pokemon.type.toLowerCase()">{{ pokemon.type }}</span>
+        </div>
+      </a>
+      
+      <div class="card-actions" *ngIf="isLoggedIn">
+        <a [routerLink]="['/edit', pokemon.id]" class="btn-edit">Modifier</a>
+        <button (click)="deletePokemon(pokemon.id!, pokemon.name)" class="btn-delete">Supprimer</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Message si aucun résultat -->
+  <div *ngIf="!loading && filteredPokemons.length === 0" class="no-results">
+    <p>Aucun pokémon trouvé</p>
+  </div>
+</div>

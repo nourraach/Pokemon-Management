@@ -1,0 +1,246 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.search-box input {
+  padding: 12px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  width: 260px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  background: var(--background);
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(124, 158, 178, 0.15);
+}
+
+.filter-box select,
+.sort-box select {
+  padding: 12px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  background: var(--background);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.filter-box select:focus,
+.sort-box select:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.btn-reset {
+  padding: 12px 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.btn-reset:hover {
+  background: var(--background);
+  border-color: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  text-align: center;
+  color: #a07070;
+  padding: 20px;
+  background: rgba(212, 165, 165, 0.15);
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(212, 165, 165, 0.3);
+}
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.pokemon-card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--shadow);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+}
+
+.pokemon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px var(--shadow);
+}
+
+.pokemon-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-image {
+  background: linear-gradient(160deg, var(--background) 0%, #e8e4e0 100%);
+  padding: 24px;
+  text-align: center;
+}
+
+.card-image img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px var(--shadow));
+}
+
+.card-content {
+  padding: 18px;
+  text-align: center;
+}
+
+.card-content h3 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Pastel type colors */
+.fire { background: #e8a87c; }
+.water { background: #7ca8c4; }
+.grass { background: #8cb88c; }
+.electric { background: #d4c97c; color: var(--text-primary); }
+.ice { background: #a8d4d4; color: var(--text-primary); }
+.fighting { background: #c48c8c; }
+.poison { background: #b89cc4; }
+.ground { background: #d4c4a0; color: var(--text-primary); }
+.flying { background: #b8a8d4; }
+.psychic { background: #e8a8b8; }
+.bug { background: #b8c488; }
+.rock { background: #c4b888; }
+.ghost { background: #9888a8; }
+.dragon { background: #8878c4; }
+.dark { background: #8c8078; }
+.steel { background: #b8b8c8; color: var(--text-primary); }
+.fairy { background: #e8b8c4; }
+.normal { background: #b8b8a8; }
+
+.card-actions {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+
+.btn-edit, .btn-delete {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-edit {
+  background: var(--primary-light);
+  color: var(--surface);
+}
+
+.btn-edit:hover {
+  background: var(--primary);
+}
+
+.btn-delete {
+  background: var(--accent-light);
+  color: var(--surface);
+}
+
+.btn-delete:hover {
+  background: var(--accent);
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-box input {
+    width: 100%;
+  }
+}
